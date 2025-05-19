@@ -1,13 +1,18 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Sergio del Pino Hernández</title>
 	</head>
 	<body>
+	<Header />
 		<slot />
 	</body>
 </html>
@@ -15,8 +20,20 @@
 <style>
 	html,
 	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  margin: 0;
+  background: linear-gradient(
+  135deg,
+  #0e0b2b 20%,
+  #3607a3 30%,
+  #a26fc2 45%,
+  #ff9ecf 55%,
+  #f7e36b 60%,
+  #a26fc2 70%,
+  #3607a3 80%,
+  #0e0b2b 100%
+);
+
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff; /* Texto claro para contraste */
+}
 </style>
