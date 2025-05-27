@@ -1,15 +1,28 @@
 {
-    "$schema": "https://biomejs.dev/schemas/1.5.2/schema.json",
-    "files": {
-        "ignore": ["node_modules", "dist", "public", "**/*.astro"]
-    },
-    "formatter": {
-        "enabled": true
-    },
-    "linter": {
-        "enabled": true,
-        "rules": {
-            "recommended": true
-        }
-    }
+	"$schema": "https://biomejs.dev/schemas/1.5.2/schema.json",
+	"files": {
+		"ignore": ["node_modules", "dist", "public", "**/*.astro", "package.json"]
+	},
+	"formatter": {
+		"enabled": true
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true
+		}
+	},
+	"overrides": [
+		{
+			"include": ["*.astro"],
+			"linter": {
+				"rules": {
+					"style": {
+						"useConst": "off",
+						"useImportType": "off"
+					}
+				}
+			}
+		}
+	]
 }
