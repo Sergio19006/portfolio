@@ -1,0 +1,102 @@
+---
+import Casos from "../../components/Casos.astro";
+import { type Experiencia, experiencia } from "../../data/experiencia";
+import { url } from "../../utils/url";
+import Layout from "../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+	return experiencia.map((e, i) => ({
+		params: { slug: e.slug },
+		props: { e, anterior: experiencia[i + 1], siguiente: experiencia[i - 1] },
+	}));
+}
+
+interface Props {
+	e: Experiencia;
+	anterior?: Experiencia;
+	siguiente?: Experiencia;
+}
+const { e, anterior, siguiente } = Astro.props;
+---
+
+<Layout title={`${e.rol} en ${e.empresa} · Sergio del Pino Hernández`} description={e.resumen}>
+	<div class="py-12 md:py-20">
+		<div class="container mx-auto px-4 max-w-5xl">
+			<a href={url("/#trayectoria")} class="group inline-flex items-center gap-2 text-sm font-medium text-atomic dark:text-electric fade-up">
+				<iconify-icon icon="lucide:arrow-left" width="16" height="16" class="transition-transform group-hover:-translate-x-1"></iconify-icon>
+				Volver a la trayectoria
+			</a>
+
+			<header class="mt-8 fade-up">
+				<p class="text-sm font-semibold uppercase tracking-widest text-atomic dark:text-electric">{e.empresa}</p>
+				<h1 class="mt-3 text-4xl md:text-6xl font-semibold tracking-tight leading-[1.05] text-light-text-primary dark:text-dark-text-primary">
+					{e.rol}
+				</h1>
+				<dl class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-light-text-secondary dark:text-dark-text-secondary">
+					{
+						[
+							["lucide:calendar", `${e.periodo} · ${e.duracion}`],
+							["lucide:map-pin", e.lugar],
+							["lucide:briefcase", e.proyecto],
+						].map(([icon, texto]) => (
+							<div class="flex items-center gap-2">
+								<iconify-icon icon={icon} width="16" height="16" class="text-atomic dark:text-electric"></iconify-icon>
+								<dd>{texto}</dd>
+							</div>
+						))
+					}
+				</dl>
+			</header>
+
+			<section class="mt-10 max-w-3xl space-y-4 text-lg text-light-text-secondary dark:text-dark-text-secondary fade-up" style="--i:2">
+				{e.contexto.map((p) => <p>{p}</p>)}
+			</section>
+
+			{e.casos && <Casos casos={e.casos} />}
+
+			<div class="mt-16 grid gap-x-12 gap-y-12 md:grid-cols-2">
+				{
+					e.bloques.map((b, k) => (
+						<section class="fade-up border-t border-light-border pt-6 dark:border-dark-border" style={`--i:${k + 3}`}>
+							<h2 class="text-xl font-semibold tracking-tight text-light-text-primary dark:text-dark-text-primary">{b.titulo}</h2>
+							<ul class="mt-4 space-y-3 text-light-text-secondary dark:text-dark-text-secondary">
+								{b.puntos.map((p) => (
+									<li class="flex gap-3">
+										<span aria-hidden="true" class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-atomic dark:bg-electric" />
+										<span>{p}</span>
+									</li>
+								))}
+							</ul>
+						</section>
+					))
+				}
+			</div>
+
+			<section class="mt-16 border-t border-light-border pt-6 dark:border-dark-border">
+				<h2 class="text-xl font-semibold tracking-tight text-light-text-primary dark:text-dark-text-primary">Tecnologías</h2>
+				<ul class="mt-4 flex flex-wrap gap-2">
+					{e.tech.map((t) => <li class="rounded-full border border-light-border px-3 py-1 text-xs font-medium text-light-text-secondary dark:border-dark-border dark:text-dark-text-secondary">{t}</li>)}
+				</ul>
+			</section>
+
+			<nav class="mt-16 grid gap-4 sm:grid-cols-2" aria-label="Otros puestos de mi trayectoria">
+				{
+					anterior && (
+						<a href={url(`/trayectoria/${anterior.slug}`)} class="rounded-xl border border-light-border p-5 transition-colors hover:border-atomic dark:border-dark-border dark:hover:border-electric">
+							<span class="text-xs text-light-text-secondary dark:text-dark-text-secondary">← Antes</span>
+							<span class="block font-semibold text-light-text-primary dark:text-dark-text-primary">{anterior.empresa}</span>
+						</a>
+					)
+				}
+				{
+					siguiente && (
+						<a href={url(`/trayectoria/${siguiente.slug}`)} class="rounded-xl border border-light-border p-5 transition-colors hover:border-atomic sm:col-start-2 sm:text-right dark:border-dark-border dark:hover:border-electric">
+							<span class="text-xs text-light-text-secondary dark:text-dark-text-secondary">Después →</span>
+							<span class="block font-semibold text-light-text-primary dark:text-dark-text-primary">{siguiente.empresa}</span>
+						</a>
+					)
+				}
+			</nav>
+		</div>
+	</div>
+</Layout>

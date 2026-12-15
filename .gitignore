@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# export personal de LinkedIn (no publicar)
+ProfileSergio.pdf

@@ -1,1 +1,74 @@
 @import "tailwindcss";
+
+/* Modo oscuro controlado por clase `.dark` en <html> (toggle del Header) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+	/* Acentos pastel (menta, azul cielo, aguamarina): cambian con el tema */
+	--color-atomic: var(--accent-1);
+	--color-phlox: var(--accent-2);
+	--color-electric: var(--accent-3);
+	--color-on-accent: var(--on-accent);
+
+	--color-light-bg: #f1f8f6;
+	--color-light-card: #ffffff;
+	--color-light-border: #d6e9e3;
+	--color-light-text-primary: #1b2c31;
+	--color-light-text-secondary: #3f5760;
+
+	--color-dark-bg: #0e1a1f;
+	--color-dark-card: #15262c;
+	--color-dark-border: #23393f;
+	--color-dark-text-primary: #e8f3f1;
+	--color-dark-text-secondary: #94b0b0;
+
+	--font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+}
+
+@layer base {
+	:root {
+		--accent-1: #2b7a62;
+		--accent-2: #4f90c0;
+		--accent-3: #6fbfae;
+		--on-accent: #ffffff;
+	}
+	.dark {
+		--accent-1: #8fd9bd;
+		--accent-2: #8cc4ee;
+		--accent-3: #b6e6dc;
+		--on-accent: #0e1a1f;
+	}
+	html {
+		scroll-behavior: smooth;
+	}
+	body {
+		margin: 0;
+		font-family: var(--font-sans);
+		background-color: var(--color-light-bg);
+		color: var(--color-light-text-primary);
+		-webkit-font-smoothing: antialiased;
+	}
+	.dark body {
+		background-color: var(--color-dark-bg);
+		color: var(--color-dark-text-primary);
+	}
+}
+
+@layer components {
+	.fade-up {
+		animation: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+		animation-delay: calc(var(--i, 0) * 90ms);
+	}
+	@keyframes fade-up {
+		from {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.fade-up {
+			animation: none;
+		}
+	}
+}

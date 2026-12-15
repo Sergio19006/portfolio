@@ -1,5 +1,6 @@
 ---
 import Card from "./cards/Card.astro";
+import SectionHeader from "./SectionHeader.astro";
 const techStack = [
     {
         title: "Lenguajes",
@@ -29,38 +30,28 @@ const techStack = [
     },
     {
         title: "Testing",
-        content: "Jest\nTest Library\nCypress",
+        content: "Jest\nVitest\nTest Library\nPlaywright",
         icon: "lucide:test-tube",
     },
     {
         title: "CMS",
         content: "AEM",
-        icon: "lucide:database",
+        icon: "lucide:layout-template",
     },
 ];
 ---
 
-<div class="container mx-auto px-4">
-    <div class="text-center mb-16" style="opacity: 1; transform: none;">
-        <h2
-            class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-atomic to-phlox mb-4"
-        >
-            Stack Tecnológico
-        </h2><p
-            class="text-xl text-light-text-secondary dark:text-dark-text-secondary max-w-2xl mx-auto"
-        >
-            Las herramientas y tecnologías que uso para dar vida a mis
-            proyectos.
-        </p>
-    </div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {
-            techStack.map((item) => (
-                <Card
-                    title={item.title}
-                    content={item.content}
-                    icon={item.icon}
-                />
-            ))
-        }
+<section id="stack" class="scroll-mt-20 py-16 md:py-24">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <SectionHeader eyebrow="Stack" title="Stack tecnológico" description="Las herramientas y tecnologías que uso a diario." />
+        <div class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {
+                techStack.map((item, i) => (
+                    <div class="fade-up" style={`--i:${i}`}>
+                        <Card title={item.title} content={item.content} icon={item.icon} />
+                    </div>
+                ))
+            }
+        </div>
     </div>
-</div>
+</section>

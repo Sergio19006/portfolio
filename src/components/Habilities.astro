@@ -1,5 +1,6 @@
 ---
 import Card from "./cards/Card.astro";
+import SectionHeader from "./SectionHeader.astro";
 
 const habilities = [
     {
@@ -35,29 +36,17 @@ const habilities = [
 ];
 ---
 
-<div class="py-20">
-    <div class="container mx-auto px-4">
-        <div class="text-center mb-16" style="opacity: 1; transform: none;">
-            <h2
-                class="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-phlox to-electric mb-4"
-            >
-                Habilidades
-            </h2><p
-                class="text-xl text-light-text-secondary dark:text-dark-text-secondary max-w-2xl mx-auto"
-            >
-                Combino estudio y experiencia para crear software
-            </p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<section id="habilidades" class="scroll-mt-20 py-16 md:py-24">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <SectionHeader eyebrow="Habilidades" title="Combino estudio y experiencia para crear software" />
+        <div class="mt-12 grid gap-x-8 gap-y-8 md:gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {
-                habilities.map((hability) => (
-                    <Card
-                        title={hability.title}
-                        content={hability.content}
-                        icon={hability.icon}
-                    />
+                habilities.map((hability, i) => (
+                    <div class="fade-up" style={`--i:${i}`}>
+                        <Card title={hability.title} content={hability.content} icon={hability.icon} />
+                    </div>
                 ))
             }
         </div>
     </div>
-</div>
+</section>

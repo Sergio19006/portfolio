@@ -1,0 +1,49 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+const pilares = [
+    {
+        icon: "lucide:layers",
+        title: "Arquitectura común",
+        text: "Definí una arquitectura y unos flujos de trabajo compartidos para integrar la IA en el proyecto, en lugar de usos aislados.",
+    },
+    {
+        icon: "lucide:book-check",
+        title: "Skills y buenas prácticas",
+        text: "Estandaricé el uso de skills y de prácticas comunes para que todo el equipo trabaje con los mismos criterios.",
+    },
+    {
+        icon: "lucide:target",
+        title: "Casos de uso de alto valor",
+        text: "Identifico dónde la IA aporta de verdad al desarrollo y priorizo esos casos antes que el simple uso por moda.",
+    },
+    {
+        icon: "lucide:users",
+        title: "Acompañamiento al equipo",
+        text: "Como Chapter Lead acompaño a los desarrolladores para acelerar la adopción y mejorar el aprovechamiento de la IA.",
+    },
+];
+---
+
+<section id="ia" class="scroll-mt-20 py-16 md:py-24">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <SectionHeader
+            eyebrow="IA"
+            title="La IA como multiplicador de equipo"
+            description="En SEAT:CODE defino y consolido la estrategia de adopción de IA del proyecto: no se trata de usar más herramientas, sino de que el equipo entero produzca mejor y más rápido con criterios comunes."
+        />
+        <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+            {
+                pilares.map((p, i) => (
+                    <li class="fade-up border-t border-light-border pt-5 dark:border-dark-border" style={`--i:${i}`}>
+                        <div class="flex items-center gap-3">
+                            <iconify-icon icon={p.icon} width="24" height="24" class="shrink-0 text-atomic dark:text-electric"></iconify-icon>
+                            <h3 class="text-lg font-semibold text-light-text-primary dark:text-dark-text-primary">{p.title}</h3>
+                        </div>
+                        <p class="mt-3 text-light-text-secondary dark:text-dark-text-secondary">{p.text}</p>
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>

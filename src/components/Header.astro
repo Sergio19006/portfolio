@@ -1,26 +1,33 @@
+---
+import { url } from "../utils/url";
+---
+
 <header
-    class="mb-4 sticky top-0 z-50 w-full backdrop-blur-md bg-light-bg/70 dark:bg-dark-bg/70 border-b border-light-border dark:border-dark-border transition-colors duration-200"
+    class="sticky top-0 z-50 w-full backdrop-blur-md bg-light-bg/70 dark:bg-dark-bg/70 border-b border-light-border dark:border-dark-border transition-colors duration-200"
 >
     <div class="container mx-auto px-4">
         <div class="flex h-16 items-center justify-between">
             <a
-                class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-atomic to-phlox"
-                href="/">Sergio</a
+                class="text-lg font-semibold tracking-tight text-light-text-primary dark:text-dark-text-primary"
+                href={url("/")}>Sergio</a
             ><nav class="hidden md:flex items-center space-x-8">
                 <a
                     class="text-sm font-medium transition-colors text-atomic dark:text-electric"
-                    href="/">Inicio</a
+                    href={url("/")}>Inicio</a
                 ><a
                     class="text-sm font-medium transition-colors text-light-text-primary hover:text-atomic dark:text-dark-text-primary dark:hover:text-electric"
-                    href="/trayectoria">Trayectoria</a
+                    href={url("/#trayectoria")}>Trayectoria</a
                 ><a
                     class="text-sm font-medium transition-colors text-light-text-primary hover:text-atomic dark:text-dark-text-primary dark:hover:text-electric"
-                    href="/contacto">Contacto</a
+                    href={url("/#ia")}>IA</a
+                ><a
+                    class="text-sm font-medium transition-colors text-light-text-primary hover:text-atomic dark:text-dark-text-primary dark:hover:text-electric"
+                    href={url("/#contacto")}>Contacto</a
                 >
             </nav><div class="flex items-center gap-4">
                 <button
-                    class="p-2 rounded-lg bg-gradient-to-r from-atomic/10 to-phlox/10 hover:from-atomic/20 hover:to-phlox/20 text-atomic dark:text-electric transition-all duration-300"
-                    aria-label="Toggle theme"
+                    class="p-2 rounded-lg border border-light-border dark:border-dark-border hover:border-atomic dark:hover:border-electric text-light-text-primary dark:text-dark-text-primary transition-colors"
+                    id="theme-toggle" aria-label="Cambiar tema"
                     ><svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="20"
@@ -41,8 +48,8 @@
                             d="m19.07 4.93-1.41 1.41"></path></svg
                     ></button
                 ><button
-                    class="md:hidden p-2 rounded-lg bg-gradient-to-r from-atomic/10 to-phlox/10 hover:from-atomic/20 hover:to-phlox/20 text-atomic dark:text-electric transition-all duration-300"
-                    aria-label="Toggle menu"
+                    class="md:hidden p-2 rounded-lg border border-light-border dark:border-dark-border hover:border-atomic dark:hover:border-electric text-light-text-primary dark:text-dark-text-primary transition-colors"
+                    id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"
                     ><svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="20"
@@ -65,4 +72,41 @@
             </div>
         </div>
     </div>
+    <nav id="mobile-menu" hidden class="md:hidden border-t border-light-border dark:border-dark-border">
+        <ul class="container mx-auto px-4 py-3">
+            {
+                [
+                    [url("/"), "Inicio"],
+                    [url("/#trayectoria"), "Trayectoria"],
+                    [url("/#ia"), "IA"],
+                    [url("/#contacto"), "Contacto"],
+                ].map(([href, label]) => (
+                    <li>
+                        <a href={href} class="block py-3 text-sm font-medium text-light-text-primary dark:text-dark-text-primary">{label}</a>
+                    </li>
+                ))
+            }
+        </ul>
+    </nav>
 </header>
+
+<script>
+	const toggle = document.getElementById("menu-toggle");
+	const menu = document.getElementById("mobile-menu");
+	const setMenu = (open: boolean) => {
+		if (!toggle || !menu) return;
+		menu.hidden = !open;
+		toggle.setAttribute("aria-expanded", String(open));
+		toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+	};
+	toggle?.addEventListener("click", () => setMenu(menu?.hidden ?? false));
+	menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+	document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+
+	document.getElementById("theme-toggle")?.addEventListener("click", () => {
+		const dark = document.documentElement.classList.toggle("dark");
+		try {
+			localStorage.setItem("theme", dark ? "dark" : "light");
+		} catch {}
+	});
+</script>

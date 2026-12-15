@@ -1,6 +1,25 @@
 ---
 import "../styles/global.css";
+import { url } from "../utils/url";
 import Header from "../components/Header.astro";
+
+const SITE_NAME = "Sergio del Pino Hernández";
+const {
+	title = `${SITE_NAME} · Senior Frontend Engineer & Chapter Lead`,
+	description = "Portfolio de Sergio del Pino Hernández, Senior Frontend Engineer & Chapter Lead en SEAT:CODE. Arquitectura frontend, rendimiento web (Core Web Vitals), TypeScript, React, Vue y Web Components.",
+} = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site).href : undefined;
+const jsonLd = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: SITE_NAME,
+	jobTitle: "Senior Frontend Engineer & Chapter Lead",
+	worksFor: { "@type": "Organization", name: "SEAT:CODE" },
+	email: "mailto:sergiodphn@gmail.com",
+	sameAs: ["https://www.linkedin.com/in/sergio-del-pino-hernández"],
+	knowsAbout: ["Frontend", "TypeScript", "React", "Vue.js", "Web Components", "Rendimiento web", "Core Web Vitals", "Adobe Experience Manager", "Arquitectura frontend"],
+	...(canonical && { url: canonical }),
+};
 ---
 
 <!doctype html>
@@ -8,33 +27,38 @@ import Header from "../components/Header.astro";
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>Sergio del Pino Hernández</title>
+		<link rel="icon" type="image/svg+xml" href={url("/favicon.svg")} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="author" content={SITE_NAME} />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#f3f9f6" />
+		{canonical && <link rel="canonical" href={canonical} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="es_ES" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{canonical && <meta property="og:url" content={canonical} />}
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<script is:inline>
+			try {
+				const dark = localStorage.getItem("theme") === "dark";
+				document.documentElement.classList.toggle("dark", dark);
+			} catch {}
+		</script>
     <script src="https://code.iconify.design/iconify-icon/1.0.2/iconify-icon.min.js"></script>
 	</head>
-	<body>
-	<Header />
-		<slot />
+	<body class="relative min-h-screen overflow-x-hidden">
+		<Header />
+		<main>
+			<slot />
+		</main>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-  margin: 0;
-  background: linear-gradient(
-  135deg,
-  #0e0b2b 20%,
-  #3607a3 30%,
-  #a26fc2 45%,
-  #ff9ecf 55%,
-  #f7e36b 60%,
-  #a26fc2 70%,
-  #3607a3 80%,
-  #0e0b2b 100%
-);
-
-  font-family: 'Poppins', sans-serif;
-  color: #ffffff; /* Texto claro para contraste */
-}
-</style>

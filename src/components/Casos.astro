@@ -1,0 +1,49 @@
+---
+import type { Caso } from "../data/experiencia";
+
+interface Props {
+	casos: Caso[];
+}
+const { casos } = Astro.props;
+---
+
+<section aria-labelledby="casos" class="mt-12">
+	<header class="max-w-2xl">
+		<p class="text-sm font-semibold uppercase tracking-widest text-atomic dark:text-electric">Casos destacados</p>
+		<h2 id="casos" class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-light-text-primary dark:text-dark-text-primary">
+			Problema, decisión y resultado
+		</h2>
+	</header>
+
+	<ol class="mt-8 divide-y divide-light-border border-y border-light-border dark:divide-dark-border dark:border-dark-border">
+		{
+			casos.map((c, i) => (
+				<li class="fade-up grid gap-6 py-10 md:grid-cols-[5rem_1fr_14rem] md:gap-10" style={`--i:${i}`}>
+					<span class="text-sm font-semibold text-atomic dark:text-electric" aria-hidden="true">{c.numero}</span>
+					<div>
+						<h3 class="text-2xl font-semibold tracking-tight text-light-text-primary dark:text-dark-text-primary">{c.titulo}</h3>
+						<dl class="mt-4 space-y-3 text-light-text-secondary dark:text-dark-text-secondary">
+							<div>
+								<dt class="text-xs font-semibold uppercase tracking-wider text-light-text-primary dark:text-dark-text-primary">Problema</dt>
+								<dd>{c.problema}</dd>
+							</div>
+							<div>
+								<dt class="text-xs font-semibold uppercase tracking-wider text-light-text-primary dark:text-dark-text-primary">Decisión</dt>
+								<dd>{c.decision}</dd>
+							</div>
+						</dl>
+						<ul class="mt-5 flex flex-wrap gap-2">
+							{c.etiquetas.map((t) => (
+								<li class="rounded-full border border-light-border px-3 py-1 text-xs font-medium text-light-text-secondary dark:border-dark-border dark:text-dark-text-secondary">{t}</li>
+							))}
+						</ul>
+					</div>
+					<div class="md:text-right">
+						<p class="text-4xl font-semibold tracking-tight text-atomic dark:text-electric">{c.cifra}</p>
+						<p class="mt-1 text-sm text-light-text-secondary dark:text-dark-text-secondary">{c.cifraEtiqueta}</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</section>

@@ -1,0 +1,95 @@
+---
+import { experiencia } from "../data/experiencia";
+import { url } from "../utils/url";
+import SectionHeader from "./SectionHeader.astro";
+
+const formacion = [
+    {
+        titulo: "Máster Frontend",
+        centro: "Lemoncoders",
+        periodo: "Oct 2025 – Oct 2026",
+    },
+    {
+        titulo: "Grado en Ingeniería Informática (TIC)",
+        centro: "Universidad de La Laguna",
+        periodo: "2015 – 2019",
+    },
+];
+
+const certificaciones = [
+    "Web performance",
+    "Arquitectura Hexagonal en frontend",
+    "Refactoring de Code Smells a Clean Code: Change Preventers",
+];
+---
+
+<section id="trayectoria" class="scroll-mt-20 py-16 md:py-24">
+    <div class="container mx-auto px-4 max-w-5xl">
+        <SectionHeader
+            eyebrow="Trayectoria"
+            title="Más de 7 años construyendo frontend"
+            description="Productos de gran escala: de AEM y Vue a arquitectura, rendimiento y liderazgo técnico."
+        />
+
+        <ol class="mt-12 divide-y divide-light-border border-y border-light-border dark:divide-dark-border dark:border-dark-border">
+            {
+                experiencia.map((e, k) => (
+                    <li class="fade-up grid gap-4 py-10 md:grid-cols-[12rem_1fr] md:gap-10" style={`--i:${k}`}>
+                        <p class="text-sm font-medium text-atomic dark:text-electric">{e.periodo}</p>
+                        <article>
+                            <h3 class="text-2xl font-semibold tracking-tight text-light-text-primary dark:text-dark-text-primary">{e.rol}</h3>
+                            <p class="mt-1 text-light-text-secondary dark:text-dark-text-secondary">
+                                <span class="font-medium text-light-text-primary dark:text-dark-text-primary">{e.empresa}</span>
+                                · {e.proyecto}
+                            </p>
+                            <p class="mt-4 text-light-text-secondary dark:text-dark-text-secondary">{e.resumen}</p>
+                            <ul class="mt-5 flex flex-wrap gap-2">
+                                {e.tech.slice(0, 7).map((t) => (
+                                    <li class="rounded-full border border-light-border px-3 py-1 text-xs font-medium text-light-text-secondary dark:border-dark-border dark:text-dark-text-secondary">{t}</li>
+                                ))}
+                            </ul>
+                            <a
+                                href={url(`/trayectoria/${e.slug}`)}
+                                class="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-atomic dark:text-electric"
+                            >
+                                Ver más información del puesto
+                                <iconify-icon icon="lucide:arrow-right" width="16" height="16" class="transition-transform group-hover:translate-x-1"></iconify-icon>
+                            </a>
+                        </article>
+                    </li>
+                ))
+            }
+        </ol>
+
+        <div class="mt-16 grid gap-12 md:grid-cols-2">
+            <section aria-labelledby="formacion">
+                <h3 id="formacion" class="text-sm font-semibold uppercase tracking-widest text-atomic dark:text-electric">Formación</h3>
+                <ul class="mt-5 divide-y divide-light-border border-y border-light-border dark:divide-dark-border dark:border-dark-border">
+                    {
+                        formacion.map((f) => (
+                            <li class="py-4">
+                                <p class="font-semibold text-light-text-primary dark:text-dark-text-primary">{f.titulo}</p>
+                                <p class="text-light-text-secondary dark:text-dark-text-secondary">{f.centro}</p>
+                                <p class="text-sm text-atomic dark:text-electric">{f.periodo}</p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section aria-labelledby="certificaciones">
+                <h3 id="certificaciones" class="text-sm font-semibold uppercase tracking-widest text-atomic dark:text-electric">Certificaciones</h3>
+                <ul class="mt-5 divide-y divide-light-border border-y border-light-border dark:divide-dark-border dark:border-dark-border">
+                    {
+                        certificaciones.map((c) => (
+                            <li class="flex items-start gap-3 py-4 text-light-text-primary dark:text-dark-text-primary">
+                                <iconify-icon icon="lucide:badge-check" width="20" height="20" class="mt-0.5 shrink-0 text-atomic dark:text-electric"></iconify-icon>
+                                <span>{c}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+        </div>
+    </div>
+</section>
